@@ -1,0 +1,10 @@
+/* Compléments à apple.css (feuille de la maquette) pour les pages sans JavaScript. */
+
+/* Onglets des jours de séances (fiche film) : liens au lieu de boutons, le jour choisi porte aria-current */
+.jour[aria-current] {
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+}
+.jour:not([aria-current]):hover {
+  background: rgb(0 0 0 / 0.05);
+}
