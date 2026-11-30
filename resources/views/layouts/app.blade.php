@@ -16,6 +16,11 @@
   @include('partials.en-tete')
 
   <main class="flex-1" id="contenu">
+    @if (session('succes'))
+      <div class="mx-auto w-full max-w-[1200px] px-4 pt-10">
+        <p role="status" class="rounded-[18px] bg-white p-4 text-[0.9375rem] font-semibold text-[#1E7A3C] shadow-[0_1px_3px_rgb(0_0_0/0.08)]">{{ session('succes') }}</p>
+      </div>
+    @endif
     @yield('contenu')
   </main>
 

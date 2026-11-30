@@ -12,7 +12,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Visiteur sur une page réservée aux membres (lot 3 : réservation) → page de connexion
+        $middleware->redirectGuestsTo(fn () => route('connexion'));
+        // Membre déjà connecté qui ouvre /connexion ou /inscription → accueil
+        $middleware->redirectUsersTo(fn () => route('accueil'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

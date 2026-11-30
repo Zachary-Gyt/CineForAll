@@ -101,10 +101,13 @@
       @if (!$film->estSorti())
         <p class="rounded-[18px] bg-white p-4 sm:p-5 text-second">Tu pourras noter ce film après sa sortie.</p>
       @else
-        <div class="flex flex-wrap items-center justify-between gap-3 rounded-[18px] bg-white p-4 sm:p-5">
-          <p>Tu as vu ce film ? Connecte-toi pour donner ton avis.</p>
-          <a href="{{ Route::has('connexion') ? route('connexion') : '#' }}" class="appui inline-flex min-h-11 items-center justify-center rounded-full bg-rouge px-6 font-semibold text-white hover:bg-rouge-fonce">Se connecter</a>
-        </div>
+        @guest
+          {{-- UC08 alternative 1b : après connexion, retour sur la fiche film --}}
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-[18px] bg-white p-4 sm:p-5">
+            <p>Tu as vu ce film ? Connecte-toi pour donner ton avis.</p>
+            <a href="{{ route('connexion', ['retour' => '/films/' . $film->idFil . '#avis']) }}" class="appui inline-flex min-h-11 items-center justify-center rounded-full bg-rouge px-6 font-semibold text-white hover:bg-rouge-fonce">Se connecter</a>
+          </div>
+        @endguest
       @endif
 
       @if ($avis->isNotEmpty())
