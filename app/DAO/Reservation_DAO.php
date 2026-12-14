@@ -89,4 +89,22 @@ class Reservation_DAO
             ->where('user_id', $userId)
             ->find($idRes);
     }
+
+    /**
+     * UC07 (CFA-RES-007) : réservations du membre, en deux listes :
+     * à venir (date croissante), puis passées et annulées (date décroissante).
+     */
+    public function pourUtilisateur(int $userId): array
+    {
+        $reservations = Reservation::with(['seance.film', 'seance.salle.cinema.ville', 'sieges'])
+            ->where('user_id', $userId)
+            ->get();
+
+        [$aVenir, $passees] = $reservations->partition(fn (Reservation $r) => $r->estAVenir());
+
+        return [
+            'aVenir'  => $aVenir->sortBy(fn ($r) => $r->seance->datSea)->values(),
+            'passees' => $passees->sortByDesc(fn ($r) => $r->seance->datSea)->values(),
+        ];
+    }
 }

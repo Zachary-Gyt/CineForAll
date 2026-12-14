@@ -86,6 +86,21 @@ class Reservation extends Model
             && now()->addMinutes(config('cineforall.delai_annulation'))->lte($this->seance->datSea);
     }
 
+    /** « samedi 19 décembre 2026 à 20 h 30 » */
+    public function quandTexte(): string
+    {
+        return $this->seance->datSea->translatedFormat('l j F Y') . ' à ' . $this->seance->heureTexte();
+    }
+
+    /** « 3 places (A7, B7, B8) · 31,50 € » */
+    public function placesTexte(): string
+    {
+        $nb = $this->nbPlaces();
+
+        return $nb . ' place' . ($nb > 1 ? 's' : '') . ' (' . $this->siegesTexte() . ') · '
+            . Tarif::euros((int) round($this->totRes * 100));
+    }
+
     /** « A7, B7, B8 » */
     public function siegesTexte(): string
     {

@@ -15,6 +15,7 @@ use Illuminate\View\View;
 
 /**
  * UC06 : réserver une séance en trois étapes (Places, Vérification, Confirmation).
+ * UC07 : consulter ses réservations.
  * Entre les étapes, la sélection est gardée en session (clé « reservation ») :
  * ['idSea' => …, 'sieges' => [idSie, …], 'reduit' => nombre de places au tarif réduit].
  */
@@ -143,6 +144,12 @@ class ReservationController extends Controller
             'prix'        => $reservation->detailPrix(),
             'nouvelle'    => session('nouvelle', false),
         ]);
+    }
+
+    /** UC07 : mes réservations, à venir puis passées et annulées */
+    public function index(Request $request): View
+    {
+        return view('reservations.index', $this->reservationDao->pourUtilisateur($request->user()->id));
     }
 
     /** UC06 6b : « Annuler » abandonne la sélection et revient aux séances du film */

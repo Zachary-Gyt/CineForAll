@@ -29,9 +29,7 @@
 
     <div class="flex flex-wrap justify-end gap-3">
       <a href="{{ route('accueil') }}" class="appui inline-flex min-h-11 grow items-center justify-center rounded-full bg-black/5 px-6 text-center font-semibold hover:bg-black/10 sm:grow-0">Retour à l'accueil</a>
-      @if (Route::has('reservations.index'))
-        <a href="{{ route('reservations.index') }}" class="appui inline-flex min-h-11 grow items-center justify-center rounded-full bg-rouge px-6 text-center font-semibold text-white hover:bg-rouge-fonce sm:grow-0">Voir mes réservations</a>
-      @endif
+      <a href="{{ route('reservations.index') }}" class="appui inline-flex min-h-11 grow items-center justify-center rounded-full bg-rouge px-6 text-center font-semibold text-white hover:bg-rouge-fonce sm:grow-0">Voir mes réservations</a>
     </div>
   </div>
 @endsection

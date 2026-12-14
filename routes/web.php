@@ -33,6 +33,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/reservation/verification', [ReservationController::class, 'verification'])->name('reservations.verification');
     Route::post('/reservation/abandonner', [ReservationController::class, 'abandonner'])->name('reservations.abandonner');
     Route::post('/reservation/confirmer', [ReservationController::class, 'confirmer'])->name('reservations.confirmer');
+
+    // UC07 : mes réservations
+    Route::get('/mes-reservations', [ReservationController::class, 'index'])->name('reservations.index');
     Route::get('/reservations/{id}', [ReservationController::class, 'show'])->whereNumber('id')->name('reservations.show');
 });
 
