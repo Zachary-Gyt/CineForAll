@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /** BO Seance (table seance). */
 class Seance extends Model
@@ -31,5 +32,29 @@ class Seance extends Model
     public function heureTexte(): string
     {
         return $this->datSea->format('G \h i');
+    }
+
+    // PORTE SUR : les réservations de la séance
+    public function reservations(): HasMany
+    {
+        return $this->hasMany(Reservation::class, 'idSea', 'idSea');
+    }
+
+    /** CFA-RES-002 : une séance commencée n'est plus réservable */
+    public function estCommencee(): bool
+    {
+        return $this->datSea->lte(now());
+    }
+
+    /** « VF », « VOST · 3D » */
+    public function versionTexte(): string
+    {
+        return $this->lanSea . ($this->forSea === '3D' ? ' · 3D' : '');
+    }
+
+    /** « samedi 19 décembre » */
+    public function jourTexte(): string
+    {
+        return $this->datSea->translatedFormat('l j F');
     }
 }

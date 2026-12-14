@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,       // users
             SeanceSeeder::class,     // seance
             NoterSeeder::class,      // noter
+            ReservationSeeder::class, // reservation, concerne, occupe
         ]);
     }
 }
