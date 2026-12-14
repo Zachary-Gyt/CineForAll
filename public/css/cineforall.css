@@ -59,3 +59,8 @@
   width: 1.5rem;
   height: 1.5rem;
 }
+
+/* Fenêtre de confirmation ouverte par popovertarget (annulation, UC07) : sans la bordure du navigateur */
+.dialogue {
+  border: 0;
+}

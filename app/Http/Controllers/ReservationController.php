@@ -15,7 +15,7 @@ use Illuminate\View\View;
 
 /**
  * UC06 : réserver une séance en trois étapes (Places, Vérification, Confirmation).
- * UC07 : consulter ses réservations.
+ * UC07 : consulter et annuler ses réservations.
  * Entre les étapes, la sélection est gardée en session (clé « reservation ») :
  * ['idSea' => …, 'sieges' => [idSie, …], 'reduit' => nombre de places au tarif réduit].
  */
@@ -150,6 +150,24 @@ class ReservationController extends Controller
     public function index(Request $request): View
     {
         return view('reservations.index', $this->reservationDao->pourUtilisateur($request->user()->id));
+    }
+
+    /** UC07 : annuler une réservation, après confirmation « Oui / Non » (CFA-ANN-002) */
+    public function annuler(Request $request, int $id): RedirectResponse
+    {
+        // Seul le membre qui a fait la réservation la trouve : un autre id dans l'URL donne une 404
+        $reservation = $this->reservationDao->trouverPourUtilisateur($id, $request->user()->id) ?? abort(404);
+
+        if (!$reservation->estAnnulable()) {
+            // CFA-ANN-001 : déjà annulée, passée, ou séance dans moins d'1 h
+            return redirect()->route('reservations.index')
+                ->with('erreur', 'La réservation ' . $reservation->numero() . ' ne peut plus être annulée.');
+        }
+
+        $this->reservationDao->annuler($reservation);
+
+        return redirect()->route('reservations.index')
+            ->with('succes', 'Réservation ' . $reservation->numero() . ' annulée. Les places sont remises en vente.');
     }
 
     /** UC06 6b : « Annuler » abandonne la sélection et revient aux séances du film */

@@ -107,4 +107,11 @@ class Reservation_DAO
             'passees' => $passees->sortByDesc(fn ($r) => $r->seance->datSea)->values(),
         ];
     }
+
+    /** UC07 (CFA-ANN-003) : le statut passe à « annulee » ; les sièges ne comptent plus comme occupés */
+    public function annuler(Reservation $reservation): void
+    {
+        $reservation->staRes = Reservation::ANNULEE;
+        $reservation->save();
+    }
 }

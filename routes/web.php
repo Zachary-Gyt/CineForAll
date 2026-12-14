@@ -34,8 +34,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/reservation/abandonner', [ReservationController::class, 'abandonner'])->name('reservations.abandonner');
     Route::post('/reservation/confirmer', [ReservationController::class, 'confirmer'])->name('reservations.confirmer');
 
-    // UC07 : mes réservations
+    // UC07 : mes réservations et annulation
     Route::get('/mes-reservations', [ReservationController::class, 'index'])->name('reservations.index');
+    Route::post('/reservations/{id}/annuler', [ReservationController::class, 'annuler'])->whereNumber('id')->name('reservations.annuler');
     Route::get('/reservations/{id}', [ReservationController::class, 'show'])->whereNumber('id')->name('reservations.show');
 });
 
