@@ -11,6 +11,12 @@ class Seance_DAO
 {
     public function __construct(private Siege_DAO $siegeDao) {}
 
+    /** Séance avec tout ce qu'affiche le récapitulatif de la réservation */
+    public function trouver(int $idSea): ?Seance
+    {
+        return Seance::with(['film', 'salle.cinema.ville'])->find($idSea);
+    }
+
     /**
      * Séances d'un film pour un jour donné, encore à venir, éventuellement dans une ville.
      * Triées par cinéma puis par heure (CFA-CAT-004).

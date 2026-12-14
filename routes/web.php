@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CinemaController;
 use App\Http\Controllers\FilmController;
 use App\Http\Controllers\PersonneController;
+use App\Http\Controllers\ReservationController;
 use Illuminate\Support\Facades\Route;
 
 // Toute requête passe par un contrôleur (architecture MVC imposée par le cahier des charges)
@@ -22,6 +23,16 @@ Route::get('/personnes/{id}', [PersonneController::class, 'show'])->whereNumber(
 // UC03 : région → villes et cinémas, puis fiche cinéma et sa programmation
 Route::get('/regions/{id}', [CinemaController::class, 'index'])->whereNumber('id')->name('cinemas.index');
 Route::get('/cinemas/{id}', [CinemaController::class, 'show'])->whereNumber('id')->name('cinemas.show');
+
+// UC06 étape 1 « Places » : ouverte aux visiteurs (la connexion est demandée pour continuer)
+Route::get('/seances/{id}/places', [ReservationController::class, 'places'])->whereNumber('id')->name('reservations.places');
+Route::post('/seances/{id}/places', [ReservationController::class, 'choisirPlaces'])->whereNumber('id');
+
+// UC06 étapes suivantes : réservées aux membres connectés (CFA-RES-001)
+Route::middleware('auth')->group(function () {
+    Route::get('/reservation/verification', [ReservationController::class, 'verification'])->name('reservations.verification');
+    Route::post('/reservation/abandonner', [ReservationController::class, 'abandonner'])->name('reservations.abandonner');
+});
 
 // UC04 et UC05 : réservés aux visiteurs non connectés
 Route::middleware('guest')->group(function () {

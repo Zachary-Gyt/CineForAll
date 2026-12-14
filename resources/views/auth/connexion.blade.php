@@ -6,7 +6,12 @@
   <div class="mx-auto flex w-full max-w-md flex-col gap-6 px-4 pt-10">
     <div class="flex flex-col gap-1">
       <h1 class="text-[2rem] leading-tight">Connexion</h1>
-      <p class="text-second">Connecte-toi pour réserver tes séances.</p>
+      {{-- UC06 5a : le visiteur arrive ici après avoir choisi ses places --}}
+      @if (str_contains(session('url.intended', ''), '/reservation/'))
+        <p class="text-second">Connecte-toi pour finaliser ta réservation : tes places sont gardées.</p>
+      @else
+        <p class="text-second">Connecte-toi pour réserver tes séances.</p>
+      @endif
     </div>
 
     {{-- novalidate : messages en français sous chaque champ plutôt que les bulles du navigateur --}}

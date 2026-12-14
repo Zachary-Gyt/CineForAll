@@ -25,4 +25,10 @@ class Tarif extends Model
     {
         return (int) round($this->prxTar * 100);
     }
+
+    /** 1150 → « 11,50 € » */
+    public static function euros(int $centimes): string
+    {
+        return number_format($centimes / 100, 2, ',', "\u{202F}") . "\u{00A0}€";
+    }
 }

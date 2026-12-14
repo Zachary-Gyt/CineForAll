@@ -42,3 +42,20 @@
 .carte-cinema:hover h3 {
   color: var(--color-rouge);
 }
+
+/* Plan de salle (UC06) : une colonne sans siège = une allée, de la largeur d'un siège */
+.allee {
+  flex-shrink: 0;
+  width: 1.5rem;
+}
+@media (min-width: 40rem) {
+  .allee {
+    width: 2rem;
+  }
+}
+/* Grande salle (plus de 16 colonnes) : sièges réduits pour que le plan tienne sans défiler sur ordinateur */
+[data-plan][data-compact] .siege,
+[data-plan][data-compact] .allee {
+  width: 1.5rem;
+  height: 1.5rem;
+}
