@@ -6,6 +6,7 @@ use App\DAO\Reservation_DAO;
 use App\DAO\Seance_DAO;
 use App\DAO\Siege_DAO;
 use App\DAO\Tarif_DAO;
+use App\Exceptions\ReservationImpossible;
 use App\Http\Requests\PlacesRequest;
 use App\Models\Seance;
 use Illuminate\Http\RedirectResponse;
@@ -96,6 +97,51 @@ class ReservationController extends Controller
             'seance' => $seance,
             'sieges' => $this->siegeDao->trouverPlusieurs($selection['sieges']),
             'prix'   => $this->tarifDao->calculer(count($selection['sieges']), $selection['reduit']),
+        ]);
+    }
+
+    /** Étape 2 → 3 : « Confirmer la réservation » */
+    public function confirmer(Request $request): RedirectResponse
+    {
+        $selection = session('reservation');
+        if (!$selection) {
+            // Sélection déjà confirmée (double clic, F5) ou expirée : rien n'est enregistré deux fois
+            return redirect()->route('films.index')->with('erreur', 'Ta sélection de places a expiré. Choisis une séance.');
+        }
+
+        try {
+            $reservation = $this->reservationDao->enregistrer(
+                $request->user()->id, $selection['idSea'], $selection['sieges'], $selection['reduit'],
+            );
+        } catch (ReservationImpossible $e) {
+            if ($e->estSiegesPris()) {
+                // UC06 8a : retour au plan mis à jour ; les sièges encore libres restent cochés
+                return redirect()->route('reservations.places', $selection['idSea'])->withErrors(['sieges' => $e->getMessage()]);
+            }
+            // UC06 8b : la séance a commencé entre-temps
+            $request->session()->forget('reservation');
+            $seance = $this->seanceDao->trouver($selection['idSea']);
+
+            return redirect()->to($seance ? route('films.show', $seance->idFil) . '#seances' : route('films.index'))
+                ->with('erreur', $e->getMessage());
+        }
+
+        $request->session()->forget('reservation');
+
+        // Redirection après le POST : un F5 sur la confirmation ne renvoie pas le formulaire
+        return redirect()->route('reservations.show', $reservation->idRes)->with('nouvelle', true);
+    }
+
+    /** Étape 3 « Confirmation » (et détail d'une réservation depuis « Mes réservations ») */
+    public function show(Request $request, int $id): View
+    {
+        $reservation = $this->reservationDao->trouverPourUtilisateur($id, $request->user()->id) ?? abort(404);
+
+        return view('reservations.confirmation', [
+            'reservation' => $reservation,
+            'seance'      => $reservation->seance,
+            'prix'        => $reservation->detailPrix(),
+            'nouvelle'    => session('nouvelle', false),
         ]);
     }
 

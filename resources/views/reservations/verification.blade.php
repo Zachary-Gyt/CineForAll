@@ -23,12 +23,10 @@
         <button type="submit" class="appui inline-flex min-h-11 grow items-center justify-center rounded-full px-6 text-center font-semibold text-second hover:bg-black/5">Annuler</button>
       </form>
       <a href="{{ route('reservations.places', $seance->idSea) }}" class="appui inline-flex min-h-11 grow items-center justify-center rounded-full bg-black/5 px-6 text-center font-semibold hover:bg-black/10 sm:grow-0">Modifier</a>
-      @if (Route::has('reservations.confirmer'))
-        <form action="{{ route('reservations.confirmer') }}" method="post" class="flex grow sm:grow-0">
-          @csrf
-          <button type="submit" class="appui inline-flex min-h-11 grow items-center justify-center rounded-full bg-rouge px-6 text-center font-semibold text-white hover:bg-rouge-fonce">Confirmer la réservation</button>
-        </form>
-      @endif
+      <form action="{{ route('reservations.confirmer') }}" method="post" class="flex grow sm:grow-0">
+        @csrf
+        <button type="submit" class="appui inline-flex min-h-11 grow items-center justify-center rounded-full bg-rouge px-6 text-center font-semibold text-white hover:bg-rouge-fonce">Confirmer la réservation</button>
+      </form>
     </div>
   </div>
 @endsection

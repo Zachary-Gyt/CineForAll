@@ -96,4 +96,22 @@ class Reservation extends Model
     {
         return $this->sieges->count();
     }
+
+    /**
+     * Détail du prix tel qu'il a été enregistré (CONCERNE et totRes figés), au même format
+     * que Tarif_DAO::calculer() pour réutiliser la vue. Attend la relation tarifs chargée.
+     */
+    public function detailPrix(): array
+    {
+        $quantite = fn (string $libelle) => (int) ($this->tarifs->firstWhere('libTar', $libelle)?->pivot->qteCon ?? 0);
+        $prix = fn (string $libelle) => $this->tarifs->firstWhere('libTar', $libelle)?->centimes() ?? 0;
+
+        return [
+            'nbPlein'         => $quantite(Tarif::PLEIN),
+            'nbReduit'        => $quantite(Tarif::REDUIT),
+            'sousTotalPlein'  => $quantite(Tarif::PLEIN) * $prix(Tarif::PLEIN),
+            'sousTotalReduit' => $quantite(Tarif::REDUIT) * $prix(Tarif::REDUIT),
+            'total'           => (int) round($this->totRes * 100),
+        ];
+    }
 }

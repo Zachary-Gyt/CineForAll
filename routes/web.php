@@ -32,6 +32,8 @@ Route::post('/seances/{id}/places', [ReservationController::class, 'choisirPlace
 Route::middleware('auth')->group(function () {
     Route::get('/reservation/verification', [ReservationController::class, 'verification'])->name('reservations.verification');
     Route::post('/reservation/abandonner', [ReservationController::class, 'abandonner'])->name('reservations.abandonner');
+    Route::post('/reservation/confirmer', [ReservationController::class, 'confirmer'])->name('reservations.confirmer');
+    Route::get('/reservations/{id}', [ReservationController::class, 'show'])->whereNumber('id')->name('reservations.show');
 });
 
 // UC04 et UC05 : réservés aux visiteurs non connectés
