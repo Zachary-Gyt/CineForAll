@@ -89,22 +89,21 @@
     </section>
   @endif
 
-  {{-- Lot 3 (UC03) : carte des régions cliquable et liste des villes. Pour l'instant, les régions et leur nombre de cinémas. --}}
+  {{-- UC03 étape 1 : la région se choisit sur la carte (métropole) ou parmi les boutons (outre-mer) --}}
   <div class="mx-auto flex w-full max-w-[1200px] flex-col gap-14 px-4 pt-14">
     <section id="cinemas" aria-labelledby="titre-cinemas" class="flex scroll-mt-16 flex-col gap-5">
       <h2 id="titre-cinemas" class="text-[1.75rem] leading-tight">Trouver un cinéma près de chez toi</h2>
-      <ul class="flex flex-wrap gap-2">
-        @foreach ($metropole as $region)
-          @include('partials.pastille-region')
-        @endforeach
-      </ul>
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="text-[0.8125rem] text-second">Outre-mer</span>
-        <ul class="flex flex-wrap gap-2">
-          @foreach ($outreMer as $region)
-            @include('partials.pastille-region')
-          @endforeach
-        </ul>
+      <div class="flex flex-col items-center gap-4">
+        <p class="text-[0.9375rem] text-second">Choisis ta région sur la carte.</p>
+        @include('partials.carte-regions', ['regions' => $metropole->keyBy('codReg')])
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <span class="text-[0.8125rem] font-semibold text-second">Outre-mer</span>
+          <ul class="flex flex-wrap justify-center gap-2">
+            @foreach ($outreMer as $region)
+              @include('partials.pastille-region')
+            @endforeach
+          </ul>
+        </div>
       </div>
     </section>
   </div>

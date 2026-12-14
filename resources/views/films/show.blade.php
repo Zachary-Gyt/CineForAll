@@ -67,16 +67,12 @@
         @forelse ($parCinema as $groupe)
           <article class="flex flex-col gap-3 rounded-[18px] bg-white p-5">
             <div>
-              <h3 class="text-lg">{{ $groupe['cinema']->nomCin }}</h3>
+              <h3 class="text-lg"><a href="{{ route('cinemas.show', $groupe['cinema']->idCin) }}" class="hover:text-rouge">{{ $groupe['cinema']->nomCin }}</a></h3>
               <p class="text-[0.9375rem] text-second">{{ $groupe['cinema']->adrCin }}, {{ $groupe['cinema']->ville->nomVil }}</p>
             </div>
-            {{-- Lot 3 (UC06) : chaque horaire deviendra un lien vers le choix des places ; séance complète barrée (CFA-RES-011) --}}
             <div class="flex flex-wrap gap-2">
               @foreach ($groupe['seances'] as $seance)
-                <span class="flex min-h-11 flex-col items-center justify-center rounded-xl bg-fond px-4 py-1 font-semibold">
-                  <span>{{ $seance->heureTexte() }}</span>
-                  <span class="text-[0.8125rem] font-normal text-second">{{ $seance->lanSea }}{{ $seance->forSea === '3D' ? ' · 3D' : '' }}</span>
-                </span>
+                <x-horaire :seance="$seance" />
               @endforeach
             </div>
           </article>

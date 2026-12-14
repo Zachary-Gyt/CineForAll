@@ -8,3 +8,37 @@
 .jour:not([aria-current]):hover {
   background: rgb(0 0 0 / 0.05);
 }
+
+/* Carte des régions de l'accueil (UC03) : chaque région est un lien <a> autour de son tracé */
+.carte-regions path {
+  fill: #fff;
+  stroke: var(--color-texte);
+  stroke-width: 2px;
+  transition: fill 0.15s;
+}
+.carte-regions a[data-cinemas] path {
+  fill: rgb(223 9 20 / 0.12);
+}
+.carte-regions a:hover path,
+.carte-regions a:focus-visible path {
+  fill: var(--color-rouge);
+}
+.carte-regions a {
+  outline: none;
+}
+
+/* Liste des cinémas d'une ville (UC03) */
+@media (min-width: 64rem) {
+  .grille-cinemas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.carte-cinema {
+  transition: box-shadow 0.15s;
+}
+.carte-cinema:hover {
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.12);
+}
+.carte-cinema:hover h3 {
+  color: var(--color-rouge);
+}

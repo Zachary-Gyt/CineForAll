@@ -9,6 +9,8 @@ use Illuminate\Support\Collection;
 
 class Seance_DAO
 {
+    public function __construct(private Siege_DAO $siegeDao) {}
+
     /**
      * Séances d'un film pour un jour donné, encore à venir, éventuellement dans une ville.
      * Triées par cinéma puis par heure (CFA-CAT-004).
@@ -35,5 +37,34 @@ class Seance_DAO
                 ->where('seance.idFil', $idFil)
                 ->whereBetween('seance.datSea', [now(), $jusquA]);
         })->orderBy('nomVil')->get();
+    }
+
+    /** UC03 : séances d'un cinéma pour un jour donné, encore à venir, triées par heure */
+    public function pourCinema(int $idCin, Carbon $jour): Collection
+    {
+        return Seance::with(['film', 'salle'])
+            ->whereHas('salle', fn ($q) => $q->where('idCin', $idCin))
+            ->whereDate('datSea', $jour)
+            ->where('datSea', '>=', now())
+            ->orderBy('datSea')
+            ->get();
+    }
+
+    /**
+     * CFA-RES-003 : ajoute à chaque séance son nombre de places libres (places_libres)
+     * = sièges actifs de la salle – sièges occupés par une réservation Confirmée.
+     * Deux requêtes pour toute la liste, au lieu de deux par séance.
+     */
+    public function completerPlacesLibres(Collection $seances): Collection
+    {
+        if ($seances->isEmpty()) {
+            return $seances;
+        }
+        $actifs = $this->siegeDao->nbActifsParSalle($seances->pluck('idSal')->unique()->all());
+        $occupes = $this->siegeDao->nbOccupesParSeance($seances->pluck('idSea')->all());
+
+        return $seances->each(function ($s) use ($actifs, $occupes) {
+            $s->places_libres = ($actifs[$s->idSal] ?? 0) - ($occupes[$s->idSea] ?? 0);
+        });
     }
 }

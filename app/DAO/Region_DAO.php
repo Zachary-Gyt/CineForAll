@@ -12,4 +12,9 @@ class Region_DAO
     {
         return Region::withCount('cinemas')->orderBy('nomReg')->get();
     }
+
+    public function trouver(int $idReg): ?Region
+    {
+        return Region::withCount('cinemas')->find($idReg);
+    }
 }

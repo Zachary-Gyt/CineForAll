@@ -51,8 +51,8 @@ class FilmController extends Controller
         $jour = $jours->first(fn ($j) => $j->toDateString() === $request->query('jour')) ?? $jours->first();
         $idVil = $request->integer('ville') ?: null;
 
-        // Séances regroupées par cinéma pour la vue
-        $parCinema = $this->seanceDao->pourFilm($film->idFil, $jour, $idVil)
+        // Séances regroupées par cinéma pour la vue, avec leurs places libres (CFA-RES-011)
+        $parCinema = $this->seanceDao->completerPlacesLibres($this->seanceDao->pourFilm($film->idFil, $jour, $idVil))
             ->groupBy(fn ($s) => $s->salle->idCin)
             ->map(fn ($seances) => ['cinema' => $seances->first()->salle->cinema, 'seances' => $seances]);
 

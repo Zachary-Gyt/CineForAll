@@ -57,4 +57,10 @@ class Seance extends Model
     {
         return $this->datSea->translatedFormat('l j F');
     }
+
+    /** CFA-RES-011 : plus aucun siège libre (attend Seance_DAO::completerPlacesLibres) */
+    public function estComplete(): bool
+    {
+        return $this->places_libres !== null && $this->places_libres <= 0;
+    }
 }
